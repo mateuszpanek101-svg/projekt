@@ -1,0 +1,112 @@
+:root {
+  --bg: #0f1115;
+  --surface: #1b1f27;
+  --text: #f3f4f6;
+  --muted: #aab2c5;
+  --accent: #c8a96b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #0c0e12, #131722);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  background: radial-gradient(circle at 20% 20%, rgba(200, 169, 107, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(73, 124, 174, 0.2), transparent 40%),
+    #111722;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.6));
+}
+
+.hero-content {
+  position: relative;
+  max-width: 760px;
+}
+
+.tag {
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.15;
+  margin: 0.5rem 0 1rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  background: var(--accent);
+  color: #151515;
+  text-decoration: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.section {
+  width: min(1100px, 92%);
+  margin: 3rem auto;
+}
+
+.section h2 {
+  margin-bottom: 1.2rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--accent);
+}
+
+.timeline ul {
+  list-style: none;
+  padding-left: 0;
+  border-left: 2px solid rgba(200, 169, 107, 0.5);
+  margin-left: 0.5rem;
+}
+
+.timeline li {
+  margin: 0 0 1rem 1rem;
+  color: var(--muted);
+}
+
+footer {
+  padding: 1.5rem 1rem 2rem;
+  text-align: center;
+  color: var(--muted);
+}
