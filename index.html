@@ -1,0 +1,75 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function ZagadkiStarozytnosci() {
+  const zagadki = [
+    {
+      tytul: "Piramidy w Gizie",
+      opis:
+        "Jak dokładnie zbudowano piramidy bez nowoczesnych narzędzi? Do dziś trwają spory dotyczące technik transportu i ustawiania ogromnych bloków kamiennych.",
+    },
+    {
+      tytul: "Stonehenge",
+      opis:
+        "Monumentalne kamienne kręgi wzniesione tysiące lat temu. Czy pełniły funkcję astronomiczną, religijną, a może jeszcze inną?",
+    },
+    {
+      tytul: "Linie Nazca",
+      opis:
+        "Gigantyczne rysunki widoczne tylko z powietrza. Jak i dlaczego powstały? Ich przeznaczenie wciąż pozostaje zagadką.",
+    },
+    {
+      tytul: "Antykithira",
+      opis:
+        "Tajemniczy mechanizm uznawany za pierwszy komputer świata. Jak starożytni Grecy osiągnęli tak zaawansowaną technologię?",
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 text-white p-6">
+      <motion.header
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="text-center mb-12"
+      >
+        <h1 className="text-4xl md:text-6xl font-bold mb-4">
+          Niewyjaśnione Zagadki Starożytności
+        </h1>
+        <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto">
+          Fascynujące tajemnice dawnych cywilizacji, które do dziś budzą
+          kontrowersje i inspirują badaczy na całym świecie.
+        </p>
+      </motion.header>
+
+      <section className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        {zagadki.map((zagadka, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.2 }}
+          >
+            <Card className="bg-slate-700/60 backdrop-blur-xl rounded-2xl shadow-xl hover:scale-105 transition-transform">
+              <CardContent className="p-6">
+                <h2 className="text-2xl font-semibold mb-3">
+                  {zagadka.tytul}
+                </h2>
+                <p className="text-slate-300">{zagadka.opis}</p>
+                <Button className="mt-4 rounded-2xl">
+                  Dowiedz się więcej
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </section>
+
+      <footer className="mt-16 text-center text-slate-400 text-sm">
+        © {new Date().getFullYear()} Niewyjaśnione Zagadki Starożytności
+      </footer>
+    </div>
+  );
+}
